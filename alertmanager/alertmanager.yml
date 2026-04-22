@@ -1,0 +1,20 @@
+route:
+  receiver: 'alert-production'
+  routes:
+    - match:
+        severity: critical
+      group_wait: 0s
+    - match:
+        severity: warning
+      group_wait: 5m
+receivers:
+  - name: 'alert-production'
+    slackk_configs:
+      - api_url: 'https://webhook.site/00b2cadb-d341-4d1b-a590-339dec08225d'
+        channel: '#alerts-production'
+inhibit_rules:
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['instance']
