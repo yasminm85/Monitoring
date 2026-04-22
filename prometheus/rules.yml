@@ -24,7 +24,7 @@ groups:
           severity: warning
         annotations:
           summary: "High memory usage detected on {{ $labels.instance }}"
-          description: "Available memory is less than 20% for more than 2 minutes."
+          description: "Available memory is less than 5% for more than 2 minutes."
       - alert: DiskSpaceLow
         expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.2
         for: 5m
@@ -32,7 +32,7 @@ groups:
           severity: warning
         annotations:
           summary: "Low disk space on {{ $labels.instance }}"
-          description: "Available disk space is less than 10% for more than 5 minutes."
+          description: "Available disk space is less than 20% for more than 5 minutes."
       - alert: ContainerDown
         expr: time() - container_last_seen{container_label_com_docker_compose_project!=""} > 60
         for: 1m
@@ -48,7 +48,7 @@ groups:
           severity: warning
         annotations:
           summary: "High memory usage in container on {{ $labels.instance }}"
-          description: "Container memory usage is above 80% of its limit for more than 3 minutes."
+          description: "Container memory usage is above 85% of its limit for more than 3 minutes."
       - alert: TargetDown
         expr: up == 0
         for: 1m
@@ -64,4 +64,4 @@ groups:
           severity: warning
         annotations:
           summary: "High CPU usage in container on {{ $labels.instance }}"
-          description: "Container CPU usage is above 80% for more than 5 minutes."  
+          description: "Container CPU usage is above 70% for more than 5 minutes."  
